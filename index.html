@@ -513,6 +513,13 @@
     outline-offset: 0;
   }
   .chips.two { grid-template-columns: repeat(2, 1fr); }
+  .chips.focus-grid .chip {
+    border-radius: 12px;
+    padding: 2px 4px;
+    font-size: 13px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
   .field-hint {
     margin: 6px 0 0;
     font-size: 11.5px;
@@ -724,6 +731,7 @@
     .hero { padding: 20px 16px; }
     .big-type { font-size: 23px; }
     .chip { font-size: 13px; }
+    .chips.focus-grid .chip { font-size: 12px; }
   }
 </style>
 </head>
@@ -807,10 +815,19 @@
 
     <div class="field">
       <label id="focus-label">빠른 선택 · 지금 제일 궁금한 고민</label>
-      <div class="chips" role="group" aria-labelledby="focus-label">
+      <div class="chips focus-grid" role="group" aria-labelledby="focus-label">
+        <button type="button" class="chip" data-focus="months" aria-pressed="false">2027 월별</button>
         <button type="button" class="chip" data-focus="work" aria-pressed="true">직장·이직</button>
         <button type="button" class="chip" data-focus="money" aria-pressed="false">재물·돈</button>
-        <button type="button" class="chip" data-focus="love" aria-pressed="false">연애·인연</button>
+        <button type="button" class="chip" data-focus="love" aria-pressed="false">연애·결혼</button>
+        <button type="button" class="chip" data-focus="sokgung" aria-pressed="false">속궁합</button>
+        <button type="button" class="chip" data-focus="compat" aria-pressed="false">연인 궁합</button>
+        <button type="button" class="chip" data-focus="reunion" aria-pressed="false">재회</button>
+        <button type="button" class="chip" data-focus="makemine" aria-pressed="false">썸·공략</button>
+        <button type="button" class="chip" data-focus="comprehensive" aria-pressed="false">종합 사주</button>
+        <button type="button" class="chip" data-focus="period" aria-pressed="false">대운·전성기</button>
+        <button type="button" class="chip" data-focus="tarot" aria-pressed="false">AI 타로</button>
+        <button type="button" class="chip" data-focus="fengshui" aria-pressed="false">풍수·관상</button>
       </div>
     </div>
 
@@ -1319,9 +1336,18 @@
   };
 
   const FOCUS_TIPS = {
+    months: { label: '2027 월별 흐름 1줄 처방', text: '한 해를 통째로 바꾸려 하지 말고, 2027년에 승부를 걸 달 두 개만 골라 큰 결정을 그 달에 몰아 보세요. 나머지 달은 준비와 수습에 쓰면 훨씬 수월해집니다.' },
     work: { label: '직장·이직 1줄 처방', text: '경력 나열 대신 "내가 들어가서 무엇이 달라졌는지" 숫자 한 줄을 준비하면 면접·연봉 협상 주도권이 바뀝니다.' },
     money: { label: '재물·지출 1줄 처방', text: '더 버는 것보다 새는 고정비·충동 결제를 막는 달이 핵심이에요. 큰돈 움직이는 시점은 월별 흐름을 보고 정하세요.' },
-    love: { label: '연애·인연 1줄 처방', text: '상대의 말보다 반복되는 행동을 기준에 두면 올해 감정 소모가 확 줄고, 진짜 내 편만 남습니다.' }
+    love: { label: '연애·결혼 1줄 처방', text: '상대의 말보다 반복되는 행동을 기준에 두면 올해 감정 소모가 확 줄고, 결혼까지 갈 진짜 내 편만 남습니다.' },
+    sokgung: { label: '속궁합 1줄 처방', text: '밤의 궁합은 끌림의 세기보다 리듬과, 말 못 한 불만을 얼마나 솔직하게 꺼내는지에서 갈립니다. 분위기 좋을 때 한 번, 솔직하게 물어보세요.' },
+    compat: { label: '연인 궁합 1줄 처방', text: '두 사람 일간의 합·충을 보면 어디서 부딪히는지 금방 드러납니다. 다툼이 반복되는 지점 하나만 알아도 같은 말로 싸우는 일이 줄어요.' },
+    reunion: { label: '재회 1줄 처방', text: '먼저 연락할 타이밍보다 상대가 왜 돌아서게 됐는지를 한 줄로 정리해 보세요. 그 답 없이 다시 이어져도 같은 자리에서 또 끊어집니다.' },
+    makemine: { label: '썸·공략 1줄 처방', text: '연락의 밀도보다 자주 만나는 빈도가 썸의 온도를 올립니다. 한 번에 세 가지를 묻기보다 한 가지에 가볍게 초대해 보세요.' },
+    comprehensive: { label: '종합 사주 1줄 처방', text: '2027년 한 해만 보지 말고 타고난 원국과 대운을 겹쳐 봐야 같은 고민도 답이 달라집니다. 사주와 자미두수를 함께 보면 지금이 어느 고비인지 보여요.' },
+    period: { label: '대운·전성기 1줄 처방', text: '전성기는 기다리면 오는 게 아니라 지금 대운이 어느 구간인지에 달려 있어요. 큰 결정은 내 대운의 흐름을 확인하고 움직이세요.' },
+    tarot: { label: 'AI 타로 1줄 처방', text: '지금의 답답함엔 타로가 선택지 뒤에 숨은 속마음을 짚어 줍니다. 고민 한 가지만 정해 두고 카드를 여세요.' },
+    fengshui: { label: '풍수·관상 1줄 처방', text: '잠드는 자리 하나, 표정 하나만 바꿔도 기운이 달라집니다. 이사·이직을 앞뒀다면 집의 방향과 얼굴의 기운부터 확인해 보세요.' }
   };
 
   const CANONICAL_URL = 'https://wuju031.github.io/saju-2027/';
@@ -1379,11 +1405,18 @@
 
   // 고민 질문 키워드 → 추천 분류
   const Q_RULES = [
+    { cat: 'sokgung', focus: 'sokgung', re: /속궁합|잠자리|침대|스킨십|19금|성궁합/ },
+    { cat: 'tarot', focus: 'tarot', re: /타로|카드\s*점|카드가/ },
+    { cat: 'fengshui', focus: 'fengshui', re: /풍수|관상|집\s*터|집의\s*방향|얼굴/ },
     { cat: 'career', focus: 'work', re: /이직|직장|승진|취업|면접|연봉|퇴사|커리어|회사/ },
     { cat: 'wealth', focus: 'money', re: /돈|재물|투자|사업|수입|월급|부업|주식|대출|빚|저축|횡재|로또/ },
-    { cat: 'reunion', focus: 'love', re: /재회|전남친|전여친|다시\s*(?:만|돌|시작)|헤어|이별|돌아(?:올|오)/ },
-    { cat: 'compat', focus: 'love', re: /궁합|결혼|연인|상대|배우자|남편|아내|애인|시댁/ },
-    { cat: 'love', focus: 'love', re: /연애|만남|인연|짝사랑|소개팅|썸|고백|데이트/ }
+    { cat: 'reunion', focus: 'reunion', re: /재회|전남친|전여친|다시\s*(?:만|돌|시작)|헤어|이별|돌아(?:올|오)/ },
+    { cat: 'compat', focus: 'compat', re: /궁합|연인|상대|배우자|남편|아내|애인|시댁/ },
+    { cat: 'makemine', focus: 'makemine', re: /썸|짝사랑|고백|공략|호감|마음\s*얻|접근/ },
+    { cat: 'love', focus: 'love', re: /연애|결혼|만남|인연|소개팅|데이트/ },
+    { cat: 'months', focus: 'months', re: /월별|이번\s*달|다음\s*달|몇\s*월|언제.*(?:좋|나아|움직|이사)/ },
+    { cat: 'comprehensive', focus: 'comprehensive', re: /종합|자미두수|평생\s*운|총운|원국/ },
+    { cat: 'period', focus: 'period', re: /대운|전성기|인생\s*흐름/ }
   ];
 
   const CTA = {
@@ -1393,10 +1426,16 @@
     love: { tag: '연애·결혼 시기 상세 풀이', note: '인연이 오는 해와 결혼 시기', title: '연애·결혼 시기', sub: '인연과 결혼의 해', href: 'https://unsewiki.com/love-chronicle?ref=PD7PCEDM&utm_content=web_love' },
     compat: { tag: '연인·배우자 궁합 상세 풀이', note: '두 사람의 사주를 겹쳐 보는 합·충·파', title: '연인·배우자 궁합', sub: '두 사람의 합·충·파', href: 'https://unsewiki.com/analysis-compatibility?ref=PD7PCEDM&utm_content=web_compat' },
     reunion: { tag: '재회 가능성 상세 풀이', note: '다시 이어질 수 있는지, 연락 타이밍까지', title: '재회 가능성', sub: '돌아올 수 있을까', href: 'https://unsewiki.com/relation-compatibility?ref=PD7PCEDM&utm_content=web_reunion' },
-    months: { tag: '12개월 월별 흐름(71장) 구성 먼저 보기', note: '1~12월 승부 달과 지출 막을 달', title: '12개월 월별 흐름', sub: '71장 월별 흐름', href: 'https://unsewiki.com/analysis-months?ref=PD7PCEDM&utm_content=web_free_months' }
+    months: { tag: '12개월 월별 흐름(71장) 구성 먼저 보기', note: '1~12월 승부 달과 지출 막을 달', title: '12개월 월별 흐름', sub: '71장 월별 흐름', href: 'https://unsewiki.com/analysis-months?ref=PD7PCEDM&utm_content=web_free_months' },
+    sokgung: { tag: '29금 속궁합 상세 풀이 · 성인 전용', note: '두 사람의 밤, 미리 열어보다', title: '29금 속궁합', sub: '두 사람의 밤, 미리 열어보다', href: 'https://unsewiki.com/sokgung?ref=PD7PCEDM&utm_content=web_sokgung' },
+    makemine: { tag: '썸·공략 상세 풀이', note: '저 사람, 내 걸로 만드는 법', title: '연애 공략', sub: '저 사람, 내 걸로 만드는 법', href: 'https://unsewiki.com/make-mine?ref=PD7PCEDM&utm_content=web_make_mine' },
+    comprehensive: { tag: '종합풀이 · 사주×자미두수', note: '두 가지가 같이 가리키는 내 운', title: '종합 사주', sub: '사주×자미두수', href: 'https://unsewiki.com/comprehensive-analysis?ref=PD7PCEDM&utm_content=web_comprehensive' },
+    period: { tag: '대운·전성기 상세 풀이', note: '남은 내 전성기, 언제일까', title: '대운·전성기', sub: '내 전성기, 언제일까', href: 'https://unsewiki.com/period-fortune?ref=PD7PCEDM&utm_content=web_period_fortune' },
+    tarot: { tag: 'AI 타로 상담 · 3종 스프레드', note: '카드가 말해주는 진짜 속마음', title: 'AI 타로', sub: '카드가 말해주는 속마음', href: 'https://unsewiki.com/tarot?ref=PD7PCEDM&utm_content=web_tarot' },
+    fengshui: { tag: '우리집 풍수 궁합 상세 풀이', note: '이 집, 나랑 맞을까 · 관상풀이는 전체 서비스에서', title: '풍수·관상', sub: '이 집, 나랑 맞을까', href: 'https://unsewiki.com/fengshui?ref=PD7PCEDM&utm_content=web_fengshui' }
   };
-  const CTA_GRID_ORDER = ['career', 'wealth', 'love', 'compat', 'reunion', 'months', 'ai'];
-  const CAT_TO_CTA = { career: 'career', wealth: 'wealth', reunion: 'reunion', compat: 'compat', love: 'love' };
+  const CTA_GRID_ORDER = ['sokgung', 'compat', 'reunion', 'makemine', 'career', 'wealth', 'love', 'months', 'comprehensive', 'period', 'tarot', 'fengshui', 'ai'];
+  const CAT_TO_CTA = { work: 'career', money: 'wealth', love: 'love', months: 'months', sokgung: 'sokgung', compat: 'compat', reunion: 'reunion', makemine: 'makemine', comprehensive: 'comprehensive', period: 'period', tarot: 'tarot', fengshui: 'fengshui', career: 'career', wealth: 'wealth' };
 
   const nameInput = document.getElementById('name');
   const qInput = document.getElementById('q');
@@ -1406,6 +1445,7 @@
   const chips = document.querySelectorAll('.chip[data-focus]');
   let focus = 'work';
   let chipFocus = 'work';
+  let chipPicked = false;
   let gender = 'F';
   let cal = 'solar';
   let lastResult = null;
@@ -1504,14 +1544,14 @@
     };
   }
 
-  function renderCTAs(cat) {
+  function renderCTAs(cat, flagText) {
     const recId = CAT_TO_CTA[cat] || 'ai';
     const rec = CTA[recId];
     const recLink = document.getElementById('rec-cta');
     recLink.setAttribute('href', rec.href);
     document.getElementById('rec-tag').textContent = rec.tag;
     document.getElementById('rec-note').textContent = rec.note;
-    document.getElementById('rec-flag').textContent = cat ? '질문에 맞춘 추천' : '추천';
+    document.getElementById('rec-flag').textContent = flagText || (cat ? '질문에 맞춘 추천' : '추천');
     const grid = document.getElementById('cta-grid');
     grid.innerHTML = '';
     const ids = CTA_GRID_ORDER.filter(id => id !== recId);
@@ -1652,14 +1692,17 @@
         : '이름을 넣으면 발음 오행 이름풀이와 사주 궁합 배지도 함께 볼 수 있어요.';
     }
 
-    // 질문 키워드 → 처방 + 추천 CTA
+    // 질문 키워드 → 처방 + 추천 CTA (고민 칩을 직접 누르면 칩 선택이 우선)
     let cat = null;
-    for (const r of Q_RULES) {
-      if (q && r.re.test(q)) { cat = r.cat; focus = r.focus; break; }
+    let qMatched = false;
+    if (!chipPicked) {
+      for (const r of Q_RULES) {
+        if (q && r.re.test(q)) { cat = r.cat; focus = r.focus; qMatched = true; break; }
+      }
     }
-    if (!cat) focus = chipFocus;
+    if (!cat) { focus = chipFocus; cat = chipFocus; }
     chips.forEach(c => c.setAttribute('aria-pressed', c.dataset.focus === focus ? 'true' : 'false'));
-    renderCTAs(cat);
+    renderCTAs(cat, qMatched ? '질문에 맞춘 추천' : '고민에 맞춘 추천');
 
     const ft = FOCUS_TIPS[focus] || FOCUS_TIPS.work;
     document.getElementById('r-focus-label').textContent = ft.label;
@@ -1697,6 +1740,7 @@
     ch.addEventListener('click', () => {
       chipFocus = ch.dataset.focus;
       focus = chipFocus;
+      chipPicked = true;
       chips.forEach(c => c.setAttribute('aria-pressed', c === ch ? 'true' : 'false'));
       try { localStorage.setItem('fs_focus', focus); } catch (e) {}
       if (document.getElementById('result').classList.contains('show')) run(false);
@@ -1739,7 +1783,7 @@
     liveTimer = setTimeout(() => run(false), 350);
   }
   nameInput.addEventListener('input', liveRun);
-  qInput.addEventListener('input', liveRun);
+  qInput.addEventListener('input', () => { chipPicked = false; liveRun(); });
   ySel.addEventListener('change', refreshDays);
   mSel.addEventListener('change', refreshDays);
 
